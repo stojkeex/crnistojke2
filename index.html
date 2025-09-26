@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crni Stojke - Investor, Designer, Entrepreneur</title>
+    <!-- Tailwind CSS CDN - for a modern and responsive design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuration for custom colors and the Inter font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'secondary': '#E5E7EB', // Light Gray
+                        'background': '#000000', // Pure Black
+                        'dark-card': '#000000', // Pure Black
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <!-- Styles for smooth scrolling, scroll indicator, and general look -->
+    <style>
+        /* Base styles for body and font */
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #E5E7EB; /* Default text color */
+        }
+        
+        /* Activate dark mode by default and ensure pure black background */
+        html, body, main, section {
+            background-color: #000000 !important;
+        }
+
+        /* --- SKRIVANJE DRSNE VRSTICE (SCROLLBAR) --- */
+        /* Za Chrome, Safari in Opera */
+        body::-webkit-scrollbar {
+            display: none;
+        }
+        /* Za IE in Edge */
+        body {
+            -ms-overflow-style: none;  
+            scrollbar-width: none;  /* Za Firefox */
+        }
+        /* ------------------------------------------- */
+
+        /* Hover effect for buttons and cards */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* --- STATIC RAINBOW GRADIENT CLASSES --- */
+        .rainbow-text {
+            /* Rainbow Gradient for Text */
+            background: linear-gradient(90deg, #ff512f, #dd2476, #3b82f6, #00c9ff, #92fe9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .rainbow-bg {
+             /* Rainbow Gradient for backgrounds (e.g., buttons, message box) */
+            background: linear-gradient(90deg, #ff512f, #dd2476, #3b82f6);
+        }
+
+        /* Container for the profile picture and animated ring */
+        .rainbow-ring-container {
+            position: relative;
+            width: 128px; /* h-32 */
+            height: 128px; /* w-32 */
+            border-radius: 9999px; /* rounded-full */
+        }
+        .rainbow-ring-container::before {
+            content: '';
+            position: absolute;
+            /* Povečana debelina obrobe na 6px */
+            top: -6px; right: -6px; bottom: -6px; left: -6px; 
+            background: linear-gradient(45deg, #ff512f, #dd2476, #3b82f6, #00c9ff, #92fe9d);
+            border-radius: 9999px;
+            z-index: -1;
+        }
+        
+        /* --- UTILITY CLASSES FOR BORDER GRADIENTS (Section Underlines) --- */
+        .rainbow-border-wrap {
+            position: relative;
+            display: inline-block;
+        }
+        .rainbow-border-wrap::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px; /* Matches border-b-4 */
+            background: linear-gradient(90deg, #ff512f, #dd2476, #3b82f6);
+            border-radius: 2px;
+        }
+
+
+        /* Scroll indicator animation */
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(-25%);
+                animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+            }
+            50% {
+                transform: none;
+                animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+            }
+        }
+        .animate-bounce {
+            animation: bounce 1s infinite;
+        }
+
+        /* 3D card effect styles */
+        .card-3d {
+            transition: transform 0.2s ease-out;
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+        
+        /* --- DYNAMIC RAINBOW BORDER ON HOVER (CARD STYLING) --- */
+        .card-rainbow-border {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent; /* Base state: transparent border */
+            transition: border-image-source 0.3s ease-out;
+        }
+        
+        /* Apply the rainbow gradient as the border image on hover */
+        .card-rainbow-border:hover {
+            border-color: transparent; /* Must be transparent to show border-image */
+            /* Use -moz/-webkit prefixes for best cross-browser gradient border support */
+            border-width: 2px;
+            border-style: solid;
+            border-image-slice: 1;
+            border-image-source: linear-gradient(45deg, #ff512f, #dd2476, #3b82f6, #00c9ff, #92fe9d);
+        }
+
+        /* CSS for the blinking cursor effect (using #DD2476 - bright pink) */
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #DD2476; } 
+        }
+        .blinking-cursor {
+            /* This class is applied and removed by JavaScript */
+            border-right: 4px solid #DD2476;
+            padding-right: 4px; /* Space between text and cursor */
+            animation: blink-caret 0.75s step-end infinite;
+        }
+
+        /* --- SCROLL REVEAL STYLES --- */
+        .scroll-reveal {
+            opacity: 0;
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-up {
+            transform: translateY(20px);
+        }
+
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gallery/Carousel styles */
+        .carousel-slide {
+            transition: opacity 0.5s ease-in-out;
+            /* Za pravilen prikaz z uporabo padding-top */
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        /* Kontainer za aspectRatio hack */
+        .carousel-aspect-ratio {
+            position: relative;
+            width: 100%;
+            padding-top: 75%; /* Aspect Ratio 4:3 (višina je 75% širine) */
+            /* Tukaj se prilagodi višina, da ostane konstantna in odzivna */
+        }
+
+        .carousel-dot {
+            transition: background-color 0.3s ease;
+        }
+        .carousel-dot.active {
+            background: linear-gradient(90deg, #ff512f, #dd2476, #3b82f6); /* Rainbow gradient */
+        }
+        
+        /* --- TIMELINE STYLES --- */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+        .timeline-line {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 4px;
+            height: 100%;
+            /* Uporabi transparenten gradient, da se zlije z ozadjem in omogoči mavrične pike */
+            background-color: #1a1a1a; 
+            transform: translateX(-50%);
+        }
+        .timeline-item {
+            display: flex;
+            margin-bottom: 40px;
+            position: relative; /* Potrebno za pozicioniranje pike */
+        }
+        
+        /* NOVI STILI ZA PIKO - PIKA PORAVNANA S SREDINO PRVE VRSTICE VSEBINE */
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 10px; /* Poravnaj s prvim odstavkom/naslovom vsebine */
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #ff512f, #dd2476, #3b82f6);
+            transform: translateX(-50%);
+            z-index: 10;
+            border: 4px solid #000000; 
+        }
+        /* ------------------------------------------------------------- */
+        
+        .timeline-content {
+            width: calc(50% - 30px); /* 50% minus prostor za piko/črto */
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+        /* Postavi vsebino na levo */
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-right: auto;
+            text-align: right;
+        }
+        /* Postavi vsebino na desno */
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+            text-align: left;
+        }
+        
+        /* Mobilni prikaz - vsa vsebina na levi */
+        @media (max-width: 768px) {
+            .timeline-line {
+                left: 20px;
+            }
+            .timeline-dot {
+                left: 20px;
+                transform: translateX(-50%);
+            }
+            .timeline-item {
+                flex-direction: column;
+            }
+            .timeline-content {
+                width: 100%;
+                margin-left: 30px !important;
+                margin-right: 0 !important;
+                text-align: left !important;
+            }
+        }
+
+        /* --- STYLES FOR NOTIFICATIONS --- */
+        .toast-notification {
+            transition: transform 0.5s ease-in-out, opacity 0.5s ease-in-out;
+            transform: translateX(100%); /* Start off-screen */
+            opacity: 0;
+        }
+        .toast-notification.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body id="top" class="bg-background">
+
+    <!-- DYNAMIC GRADIENT HEADER STRIPE (NON-FIXED) -->
+    <div id="gradient-header" class="relative top-0 left-0 right-0 h-4 md:h-6 bg-background z-50 transition-opacity duration-300">
+        <!-- Povečana zaokrožitev na dnu na 'rounded-b-2xl' za bolj poudarjen ovalni rob -->
+        <div class="w-full h-full rainbow-bg rounded-b-2xl"></div> 
+    </div>
+    
+    <main>
+        <!-- 1. SECTION: HOME (Hero) -->
+        <section id="home" class="pt-32 pb-32 transition duration-500 bg-background">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <div class="flex flex-col items-center scroll-reveal visible">
+                    <!-- Profile Picture/Avatar with Rainbow Ring -->
+                    <div class="rainbow-ring-container mb-6">
+                        <img class="h-32 w-32 rounded-full object-cover"
+                             src="https://placehold.co/128x128/000000/E5E7EB?text=FOTO"
+                             alt="Profile Picture of Crni Stojke">
+                    </div>
+
+                    <h1 class="text-5xl md:text-6xl font-extrabold text-secondary mb-4 leading-tight">
+                        <span class="rainbow-text">Crni Stojke</span>
+                    </h1>
+                    <!-- Typing Animation Text -->
+                    <p class="text-xl md:text-2xl text-gray-400 max-w-3xl mb-8">
+                        I'm a <span class="font-semibold" id="typewriter-text"></span>
+                    </p>
+                    
+                    <!-- Scroll Down Indicator -->
+                    <div class="mt-16 animate-bounce">
+                        <svg class="w-10 h-10 rainbow-text" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SECTION: ABOUT ME (About Me) -->
+        <section id="about" class="py-20 bg-background transition duration-500 shadow-inner">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Centering Wrapper Added -->
+                <div class="text-center">
+                    <div class="rainbow-border-wrap mb-12 scroll-reveal fade-up">
+                        <h2 class="text-4xl font-bold text-secondary inline-block pb-1">
+                            About Me
+                        </h2>
+                    </div>
+                </div>
+                <!-- Content is centered by mx-auto and text is left-aligned -->
+                <div class="max-w-4xl mx-auto text-lg text-gray-300 space-y-6 scroll-reveal fade-up" data-delay="100">
+                    <p>
+                        With a foundation in strategic investing and a passion for human-centered design, I specialize in identifying market opportunities and building ventures from the ground up. My experience spans from early-stage startups to established businesses, where I focus on leveraging technology to solve complex problems and drive sustainable growth.
+                    </p>
+                    <p>
+                        My approach combines a keen eye for design with a deep understanding of business fundamentals. I believe that the most successful products are those that are not only profitable but also intuitive, elegant, and genuinely useful to the user. I am a lifelong learner, always exploring new technologies and methodologies to stay ahead of the curve.
+                    </p>
+                    <p class="text-center font-semibold text-xl pt-4 rainbow-text">
+                        If you're looking for a partner who is both a strategic thinker and a creative builder, you've come to the right place.
+                    </p>
+                </div>
+
+                <!-- NEW TIMELINE SECTION (Časovna os) -->
+                <div class="max-w-4xl mx-auto mt-16" data-delay="200">
+                    <div class="timeline relative">
+                        <!-- Navpična črta na sredini -->
+                        <div class="timeline-line"></div>
+                        
+                        <!-- Timeline Item 1 (Right on Desktop, Below on Mobile) -->
+                        <div class="timeline-item flex w-full justify-end scroll-reveal fade-up">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content bg-background shadow-lg card-rainbow-border">
+                                <h4 class="rainbow-text text-xl font-bold mb-1">2018: First Venture Launch</h4>
+                                <p class="text-gray-400">Founded my initial start-up focused on decentralized technology, securing seed funding and leading initial product development.</p>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Item 2 (Left on Desktop, Below on Mobile) -->
+                        <div class="timeline-item flex w-full justify-start scroll-reveal fade-up">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content bg-background shadow-lg card-rainbow-border">
+                                <h4 class="rainbow-text text-xl font-bold mb-1">2020: Investment Focus & Design Mastery</h4>
+                                <p class="text-gray-400">Transitioned into a strategic investor role, while heavily refining expertise in high-fidelity UI/UX design and brand building.</p>
+                            </div>
+                        </div>
+
+                        <!-- Timeline Item 3 (Right on Desktop, Below on Mobile) -->
+                        <div class="timeline-item flex w-full justify-end scroll-reveal fade-up">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content bg-background shadow-lg card-rainbow-border">
+                                <h4 class="rainbow-text text-xl font-bold mb-1">2022: NXT WRLD Established</h4>
+                                <p class="text-gray-400">Co-founded the high-end apparel brand NXT WRLD, successfully navigating the launch strategy and market penetration.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Timeline Item 4 (Left on Desktop, Below on Mobile) -->
+                        <div class="timeline-item flex w-full justify-start scroll-reveal fade-up">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content bg-background shadow-lg card-rainbow-border">
+                                <h4 class="rainbow-text text-xl font-bold mb-1">Present: Scaling Vaulty AI</h4>
+                                <p class="text-gray-400">Actively leading the scaling and strategic growth of Vaulty AI, focusing on securing Series A funding and global expansion of the product.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. SECTION: EXPERTISE (Skills) -->
+        <section id="expertise" class="py-20 bg-background">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                 <!-- Centering Wrapper Added -->
+                <div class="text-center">
+                    <div class="rainbow-border-wrap mb-12 scroll-reveal fade-up">
+                        <h2 class="text-4xl font-bold text-secondary inline-block pb-1">
+                            Core Expertise
+                        </h2>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                    <!-- Skill Card 1 -->
+                    <div class="p-6 bg-dark-card rounded-xl shadow-lg text-center hover-lift border border-gray-700 scroll-reveal fade-up card-rainbow-border" data-delay="50">
+                        <h3 class="text-xl font-semibold text-secondary mb-2 pt-3">Investment</h3>
+                        <p class="text-gray-400 text-sm">Venture Capital, Financial Modeling, Market Analysis.</p>
+                    </div>
+
+                    <!-- Skill Card 2 -->
+                    <div class="p-6 bg-dark-card rounded-xl shadow-lg text-center hover-lift border border-gray-700 scroll-reveal fade-up card-rainbow-border" data-delay="150">
+                        <h3 class="text-xl font-semibold text-secondary mb-2 pt-3">Design</h3>
+                        <p class="text-gray-400 text-sm">UI/UX Design, Brand Identity, Prototyping (Figma).</p>
+                    </div>
+
+                    <!-- Skill Card 3 -->
+                    <div class="p-6 bg-dark-card rounded-xl shadow-lg text-center hover-lift border border-gray-700 scroll-reveal fade-up card-rainbow-border" data-delay="250">
+                        <h3 class="text-xl font-semibold text-secondary mb-2 pt-3">Entrepreneurship</h3>
+                        <p class="text-gray-400 text-sm">Startup Scaling, Business Development, Strategic Planning.</p>
+                    </div>
+
+                    <!-- Skill Card 4 -->
+                    <div class="p-6 bg-dark-card rounded-xl shadow-lg text-center hover-lift border border-gray-700 scroll-reveal fade-up card-rainbow-border" data-delay="350">
+                        <h3 class="text-xl font-semibold text-secondary mb-2 pt-3">Innovation</h3>
+                        <p class="text-gray-400 text-sm">Product Strategy, Digital Transformation, Emerging Tech.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SECTION: COMPANIES (Companies) -->
+        <section id="companies" class="py-20 bg-background transition duration-500">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Centering Wrapper Added -->
+                <div class="text-center">
+                    <div class="rainbow-border-wrap mb-12 scroll-reveal fade-up">
+                        <h2 class="text-4xl font-bold text-secondary inline-block pb-1">
+                            Companies
+                        </h2>
+                    </div>
+                </div>
+                <div class="space-y-12">
+                    <!-- Company 1: NXT WRLD -->
+                    <div class="flex flex-col md:flex-row bg-dark-card p-6 rounded-2xl shadow-xl hover-lift scroll-reveal fade-up card-rainbow-border" data-delay="100">
+                        <div class="md:w-1/3 mb-4 md:mb-0 md:mr-6">
+                            <img class="w-full h-48 object-cover rounded-xl"
+                                 src="https://placehold.co/600x400/1F2937/F9FAFB?text=NXT+WRLD+Apparel"
+                                 alt="Image of NXT WRLD apparel">
+                        </div>
+                        <div class="md:w-2/3">
+                            <h3 class="text-3xl font-bold rainbow-text mb-3">NXT WRLD - Clothing Brand</h3>
+                            <p class="text-gray-300 mb-4">
+                                A cutting-edge streetwear and high-fashion clothing brand, focused on blending innovative design with technology-driven concepts to create unique apparel.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="text-xs font-semibold inline-block py-1 px-3 uppercase rounded-full text-gray-200 bg-gray-700">Fashion</span>
+                                <span class="text-xs font-semibold inline-block py-1 px-3 uppercase rounded-full text-gray-200 bg-gray-700">Streetwear</span>
+                                <span class="text-xs font-semibold inline-block py-1 px-3 uppercase rounded-full text-gray-200 bg-gray-700">Design</span>
+                            </div>
+                            <a href="#" class="rainbow-text hover:text-white font-medium inline-flex items-center">
+                                View Company Details
+                                <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Company 2: Vaulty AI -->
+                    <div class="flex flex-col md:flex-row bg-dark-card p-6 rounded-2xl shadow-xl hover-lift scroll-reveal fade-up card-rainbow-border" data-delay="200">
+                        <div class="md:w-1/3 mb-4 md:mb-0 md:mr-6">
+                            <img class="w-full h-48 object-cover rounded-xl"
+                                 src="https://placehold.co/600x400/3B82F6/111827?text=Vaulty+AI+Companion"
+                                 alt="Image of Vaulty AI companion">
+                        </div>
+                        <div class="md:w-2/3">
+                            <h3 class="text-3xl font-bold rainbow-text mb-3">Vaulty AI - AI Companion</h3>
+                            <p class="text-gray-300 mb-4">
+                                An advanced **AI companion** designed to assist entrepreneurs and creatives with daily tasks, from strategic planning to content generation, providing an intelligent partner for growth.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="text-xs font-semibold inline-block py-1 px-3 uppercase rounded-full text-gray-200 bg-gray-700">AI/ML</span>
+                                <span class="text-xs font-semibold inline-block py-1 px-3 uppercase rounded-full text-gray-200 bg-gray-700">Productivity</span>
+                                <span class="text-xs font-semibold inline-block py-1 px-3 uppercase rounded-full text-gray-200 bg-gray-700">AI Assistant</span>
+                            </div>
+                            <a href="#" class="rainbow-text hover:text-white font-medium inline-flex items-center">
+                                View Company Details
+                                <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 5. SECTION: GALLERY (Carousel) -->
+        <section id="gallery" class="py-20 bg-background">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Centering Wrapper Added -->
+                <div class="text-center">
+                    <div class="rainbow-border-wrap mb-12 scroll-reveal fade-up">
+                        <h2 class="text-4xl font-bold text-secondary inline-block pb-1">
+                            Gallery
+                        </h2>
+                    </div>
+                </div>
+                
+                <!-- Carousel Container -->
+                <div class="relative w-full overflow-hidden rounded-xl shadow-2xl card-rainbow-border scroll-reveal fade-up" id="image-carousel">
+                    <!-- NEW ASPECT RATIO CONTAINER (height is now responsive but fixed based on width) -->
+                    <div class="carousel-aspect-ratio">
+                        <!-- Slides -->
+                        <!-- Slide 1 (Active on load) -->
+                        <div class="carousel-slide opacity-100 cursor-pointer" data-index="0" role="button">
+                            <img class="w-full h-full object-contain"
+                                 src="https://placehold.co/800x600/3B82F6/111827?text=Image+1"
+                                 alt="Gallery Image 1 - Strategic Vision">
+                        </div>
+                        
+                        <!-- Slide 2 -->
+                        <div class="carousel-slide opacity-0 cursor-pointer" data-index="1" role="button">
+                            <img class="w-full h-full object-contain"
+                                 src="https://placehold.co/800x600/1F2937/F9FAFB?text=Image+2"
+                                 alt="Gallery Image 2 - NXT WRLD Launch Event">
+                        </div>
+
+                        <!-- Slide 3 -->
+                        <div class="carousel-slide opacity-0 cursor-pointer" data-index="2" role="button">
+                            <img class="w-full h-full object-contain"
+                                 src="https://placehold.co/800x600/DD2476/000000?text=Image+3"
+                                 alt="Gallery Image 3 - Design Portfolio Showcase">
+                        </div>
+                        
+                         <!-- Slide 4 -->
+                        <div class="carousel-slide opacity-0 cursor-pointer" data-index="3" role="button">
+                            <img class="w-full h-full object-contain"
+                                 src="https://placehold.co/800x600/92FE9D/000000?text=Image+4"
+                                 alt="Gallery Image 4 - Vaulty AI Concepts">
+                        </div>
+                    </div>
+                    <!-- END NEW ASPECT RATIO CONTAINER -->
+
+                    <!-- Title Display -->
+                    <div class="absolute top-0 left-0 right-0 p-3 text-center rounded-t-xl bg-black bg-opacity-50 z-20">
+                        <p id="carousel-title" class="text-xl font-semibold rainbow-text"></p>
+                    </div>
+
+                    <!-- Dots (Indicators) - Always visible, transparent background -->
+                    <div id="carousel-dots" class="absolute bottom-4 left-0 right-0 flex justify-center space-x-3 p-2 mx-auto w-fit z-20">
+                        <button class="carousel-dot w-3 h-3 rounded-full bg-gray-500 active" data-slide-to="0"></button>
+                        <button class="carousel-dot w-3 h-3 rounded-full bg-gray-500" data-slide-to="1"></button>
+                        <button class="carousel-dot w-3 h-3 rounded-full bg-gray-500" data-slide-to="2"></button>
+                        <button class="carousel-dot w-3 h-3 rounded-full bg-gray-500" data-slide-to="3"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. SECTION: SOCIAL MEDIA (Socials) -->
+        <section id="socials" class="py-20 bg-background transition duration-500">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Centering Wrapper Added -->
+                <div class="text-center">
+                    <div class="rainbow-border-wrap mb-12 scroll-reveal fade-up">
+                        <h2 class="text-4xl font-bold text-secondary inline-block pb-1">
+                            Follow My Journey
+                        </h2>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 max-w-4xl mx-auto text-center">
+                    <!-- Social Cards with staggered reveal -->
+                    <a href="#" class="p-6 bg-dark-card rounded-2xl shadow-lg hover-lift card-3d scroll-reveal fade-up card-rainbow-border" data-social="TikTok" data-delay="50">
+                        <div class="mb-3 w-12 h-12 inline-block">
+                            <img src="https://placehold.co/64x64/000000/ffffff?text=TikTok" alt="TikTok Icon" class="w-full h-full object-contain">
+                        </div>
+                        <h3 class="text-xl font-semibold text-secondary">TikTok</h3>
+                        <p class="text-gray-400 mt-2">Followers</p>
+                        <p class="text-3xl font-bold mt-1 rainbow-text">15,000+</p>
+                        <p class="text-xs text-gray-500 mt-2">(Update manually)</p>
+                    </a>
+                    
+                    <a href="#" class="p-6 bg-dark-card rounded-2xl shadow-lg hover-lift card-3d scroll-reveal fade-up card-rainbow-border" data-social="Instagram" data-delay="150">
+                        <div class="mb-3 w-12 h-12 inline-block">
+                             <img src="https://placehold.co/64x64/000000/ffffff?text=Insta" alt="Instagram Icon" class="w-full h-full object-contain">
+                        </div>
+                        <h3 class="text-xl font-semibold text-secondary">Instagram</h3>
+                        <p class="text-gray-400 mt-2">Followers</p>
+                        <p class="text-3xl font-bold mt-1 rainbow-text">12,500+</p>
+                        <p class="text-xs text-gray-500 mt-2">(Update manually)</p>
+                    </a>
+                    
+                    <a href="#" class="p-6 bg-dark-card rounded-2xl shadow-lg hover-lift card-3d scroll-reveal fade-up card-rainbow-border" data-social="YouTube" data-delay="250">
+                        <div class="mb-3 w-12 h-12 inline-block">
+                            <img src="https://placehold.co/64x64/000000/ffffff?text=YT" alt="YouTube Icon" class="w-full h-full object-contain">
+                        </div>
+                        <h3 class="text-xl font-semibold text-secondary">YouTube</h3>
+                        <p class="text-gray-400 mt-2">Subscribers</p>
+                        <p class="text-3xl font-bold mt-1 rainbow-text">25,000+</p>
+                        <p class="text-xs text-gray-500 mt-2">(Update manually)</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. SECTION: CONTACT (Contact) -->
+        <section id="contact" class="py-20 bg-background">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Centering Wrapper Added -->
+                <div class="text-center">
+                    <div class="rainbow-border-wrap mb-12 scroll-reveal fade-up">
+                        <h2 class="text-4xl font-bold text-secondary inline-block pb-1">
+                            Get In Touch
+                        </h2>
+                    </div>
+                </div>
+                <!-- Vsebina kontaktnega obrazca ni kartica, zato ne potrebuje card-rainbow-border, ampak je oblikovana kot običajno temno ozadje. -->
+                <div class="max-w-xl mx-auto bg-dark-card p-8 md:p-10 rounded-2xl shadow-2xl scroll-reveal fade-up" data-delay="100">
+                    <p class="text-center text-lg text-gray-300 mb-6">
+                        I'd be happy to discuss your next project or venture. Feel free to reach out!
+                    </p>
+                    <!-- Simple form (Note: requires server-side code or a service like Formspree to work) -->
+                    <form class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-300">Name</label>
+                            <input type="text" id="name" name="name" required
+                                   class="mt-1 block w-full px-4 py-3 border border-gray-600 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-900 text-white">
+                        </div>
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-gray-300">Email</label>
+                            <input type="email" id="email" name="email" required
+                                   class="mt-1 block w-full px-4 py-3 border border-gray-600 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-900 text-white">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-300">Message</label>
+                            <textarea id="message" name="message" rows="4" required
+                                      class="mt-1 block w-full px-4 py-3 border border-gray-600 rounded-lg shadow-sm focus:ring-blue-500 focus:border-blue-500 bg-gray-900 text-white"></textarea>
+                        </div>
+                        <!-- Contact Button with Gradient BG -->
+                        <button type="submit" class="w-full inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-full shadow-lg text-white rainbow-bg hover:opacity-80 transition duration-300 hover-lift">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Message Box for "Coming Soon" with Gradient BG -->
+    <div id="message-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 text-white py-3 px-6 rounded-full shadow-lg transition-transform duration-300 ease-in-out transform scale-0 opacity-0 z-50 rainbow-bg">
+        <p>This feature coming soon!</p>
+    </div>
+
+    <!-- MODAL STRUCTURE (Hidden by default) -->
+    <div id="preview-modal" class="fixed inset-0 bg-black bg-opacity-95 z-[100] hidden items-center justify-center p-4">
+        <div class="relative w-full max-w-5xl h-full max-h-[90vh] bg-dark-card rounded-xl overflow-hidden shadow-2xl">
+            <!-- Close Button -->
+            <button id="close-modal-btn" class="absolute top-4 right-4 text-white hover:text-red-500 transition duration-200 z-50">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            
+            <!-- Image Container -->
+            <div class="w-full h-full flex items-center justify-center p-2">
+                <img id="modal-image" src="" alt="Full size preview" class="max-w-full max-h-full object-contain rounded-lg shadow-xl">
+            </div>
+
+            <!-- Title in Modal -->
+            <div class="absolute bottom-0 left-0 right-0 p-4 text-center bg-black bg-opacity-70">
+                 <p id="modal-title" class="text-xl md:text-2xl font-bold rainbow-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- COOKIE CONSENT BANNER -->
+    <div id="cookie-banner" class="fixed bottom-0 left-0 right-0 p-4 bg-black border-t border-gray-800 shadow-2xl transition-transform duration-500 z-50 hidden transform translate-y-full">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center text-sm text-gray-300">
+            <p class="mb-2 sm:mb-0 text-center sm:text-left">
+                We use cookies to ensure you get the best experience on our website. By continuing to use this site, you agree to our <a href="#" class="rainbow-text hover:underline">privacy policy</a>.
+            </p>
+            <button id="accept-cookies" class="w-full sm:w-auto px-6 py-2 rounded-full text-white font-semibold rainbow-bg hover:opacity-80 transition duration-300">
+                Accept
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS CONTAINER (Bottom Right) -->
+    <div id="toast-container" class="fixed bottom-4 right-4 space-y-3 z-50 max-w-xs w-full">
+        <!-- Notifications will be appended here -->
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer class="bg-background py-6 text-center shadow-inner">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-gray-400 text-sm">
+                &copy; <span id="currentYear"></span> Crni Stojke. All rights reserved.
+            </p>
+            <a href="#top" class="rainbow-text hover:text-gray-400 text-xs font-medium mt-2 inline-block">Back to top</a>
+        </div>
+    </footer>
+
+    <!-- JavaScript for 3D effect, message box, Typing Animation, SCROLL FADE, SCROLL REVEAL, CAROUSEL, URL UPDATE, COOKIES, and TOASTS -->
+    <script>
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        const cards = document.querySelectorAll('.card-3d, .card-rainbow-border');
+        const messageBox = document.getElementById('message-box');
+        const typewriterElement = document.getElementById('typewriter-text');
+        const gradientHeader = document.getElementById('gradient-header');
+        
+        // Modal elements
+        const previewModal = document.getElementById('preview-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalImage = document.getElementById('modal-image');
+        const modalTitle = document.getElementById('modal-title');
+        const carouselTitle = document.getElementById('carousel-title');
+        const toastContainer = document.getElementById('toast-container');
+
+
+        // Data structure for titles and images (Read from slides' alt tags)
+        const slides = document.querySelectorAll('.carousel-slide');
+        const galleryImages = Array.from(slides).map(slide => ({
+            url: slide.querySelector('img').src,
+            title: slide.querySelector('img').alt.split(' - ')[1] || "Gallery Image", // Extract title after " - "
+        }));
+
+        // --- SCROLL FADE LOGIC for Header ---
+        window.addEventListener('scroll', () => {
+            const scrollPosition = window.scrollY;
+            const fadeStart = 0; 
+            const fadeEnd = 100; 
+            let opacity = 1 - (scrollPosition - fadeStart) / (fadeEnd - fadeStart);
+            opacity = Math.max(0, Math.min(1, opacity));
+            gradientHeader.style.opacity = opacity;
+        });
+        
+        // --- TYPING ANIMATION LOGIC ---
+        const roles = ["Investor", "Designer", "Entrepreneur"];
+        const typingSpeed = 100; 
+        const erasingSpeed = 50;  
+        const delayBetweenRoles = 1500; 
+
+        let roleIndex = 0;
+        let charIndex = 0;
+
+        function type() {
+            if (charIndex < roles[roleIndex].length) {
+                typewriterElement.textContent += roles[roleIndex].charAt(charIndex);
+                charIndex++;
+                setTimeout(type, typingSpeed);
+            } else {
+                setTimeout(erase, delayBetweenRoles);
+            }
+        }
+
+        function erase() {
+            if (charIndex > 0) {
+                typewriterElement.textContent = roles[roleIndex].substring(0, charIndex - 1);
+                charIndex--;
+                setTimeout(erase, erasingSpeed);
+            } else {
+                roleIndex = (roleIndex + 1) % roles.length;
+                setTimeout(type, 500); 
+            }
+        }
+        
+        typewriterElement.classList.add('blinking-cursor');
+        type(); 
+        
+        // --- 3D CARD EFFECT AND COMING SOON MESSAGE LOGIC ---
+
+        document.querySelectorAll('.card-3d').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = ((y - centerY) / centerY) * 10;
+                const rotateY = ((x - centerX) / centerX) * -10;
+
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = `rotateX(0) rotateY(0)`;
+            });
+        });
+        
+        document.querySelectorAll('.card-rainbow-border a, .card-rainbow-border').forEach(element => {
+            if (element.tagName === 'A' || element.tagName === 'DIV') {
+                 element.addEventListener('click', (e) => {
+                    // Prevent default action only if it's not the carousel opening the modal
+                    if (e.target.closest('.carousel-slide')) return;
+                    
+                    if (e.currentTarget.classList.contains('card-rainbow-border') || e.currentTarget.closest('.card-rainbow-border')) {
+                        e.preventDefault(); 
+                    }
+                    
+                    messageBox.classList.remove('scale-0', 'opacity-0');
+                    messageBox.classList.add('scale-100', 'opacity-100');
+                    
+                    setTimeout(() => {
+                        messageBox.classList.remove('scale-100', 'opacity-100');
+                        messageBox.classList.add('scale-0', 'opacity-0');
+                    }, 2000); 
+                });
+            }
+        });
+
+
+        // --- SCROLL REVEAL (INTERSECTION OBSERVER) LOGIC ---
+        const observerOptions = {
+            root: null, 
+            rootMargin: '0px',
+            threshold: 0.1 
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = entry.target;
+                    const delay = parseInt(target.getAttribute('data-delay')) || 0;
+                    
+                    setTimeout(() => {
+                        target.classList.add('visible');
+                    }, delay);
+                    
+                    observer.unobserve(target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal:not(.visible)').forEach(element => {
+            revealObserver.observe(element);
+        });
+
+
+        // --- DYNAMIC URL UPDATE LOGIC (History API) ---
+        const sections = document.querySelectorAll('main section');
+        const urlObserverConfig = {
+            root: null, // viewport
+            rootMargin: '0px 0px -50% 0px', // Trigger ko je sekcija na zgornji polovici zaslona
+            threshold: 0 // Ne potrebujemo visokega thresholda, saj je rootMargin ključen
+        };
+
+        const historyObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    const baseUrl = window.location.href.split('#')[0]; 
+                    
+                    // Če je sekcija vidna in ni 'home' (ki je na vrhu strani), posodobi URL
+                    if (id && id !== 'home') {
+                        const newUrl = `${baseUrl}#${id}`;
+                        if (window.location.hash !== `#${id}`) {
+                            // Uporabi history.pushState za posodobitev URL-ja brez nalaganja strani
+                            history.pushState(null, null, newUrl);
+                        }
+                    } else if (id === 'home' && entry.boundingClientRect.top < 1 && window.location.hash !== '') {
+                        // Če je 'home' vidna in smo na vrhu, odstrani hash
+                        history.pushState(null, null, baseUrl);
+                    }
+                }
+            });
+        }, urlObserverConfig);
+
+        sections.forEach(section => {
+            historyObserver.observe(section);
+        });
+        
+        // --- CAROUSEL LOGIC ---
+        const dotsContainer = document.getElementById('carousel-dots');
+        const autoSlideInterval = 5000; // Spremenjeno na 5 sekund za počasnejši prehod
+        let currentSlide = 0;
+        let slideInterval;
+
+        function updateCarousel(index) {
+            // Hide all slides and remove active class from all dots
+            slides.forEach((slide, i) => {
+                slide.classList.remove('opacity-100', 'z-10');
+                slide.classList.add('opacity-0', 'z-0');
+                
+                // Dot logic
+                dotsContainer.children[i].classList.remove('active', 'rainbow-bg');
+                dotsContainer.children[i].classList.add('bg-gray-500');
+            });
+
+            // Show current slide and highlight current dot
+            slides[index].classList.remove('opacity-0', 'z-0');
+            slides[index].classList.add('opacity-100', 'z-10');
+            
+            // Dot logic
+            dotsContainer.children[index].classList.add('active', 'rainbow-bg');
+            dotsContainer.children[index].classList.remove('bg-gray-500');
+
+            // Update image title
+            carouselTitle.textContent = galleryImages[index].title;
+            
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateCarousel(currentSlide);
+        }
+
+        function startAutoSlide() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, autoSlideInterval);
+        }
+
+        // --- MODAL FUNCTIONS ---
+        function openModal(imageIndex) {
+            const image = galleryImages[imageIndex];
+            modalImage.src = image.url;
+            modalTitle.textContent = image.title;
+            previewModal.classList.remove('hidden');
+            previewModal.classList.add('flex');
+            document.body.style.overflow = 'hidden'; // Disable background scrolling
+        }
+
+        function closeModal() {
+            previewModal.classList.remove('flex');
+            previewModal.classList.add('hidden');
+            document.body.style.overflow = ''; // Enable background scrolling
+        }
+
+        // Add event listeners for modal
+        closeModalBtn.addEventListener('click', closeModal);
+        previewModal.addEventListener('click', (e) => {
+            // Zapri modal, če klikneš zunaj slike (na črno ozadje)
+            if (e.target.id === 'preview-modal') {
+                closeModal();
+            }
+        });
+        
+        // Add click listener to slides to open modal
+        slides.forEach((slide, i) => {
+            slide.addEventListener('click', () => {
+                openModal(i);
+                startAutoSlide(); // Reset timer after interaction
+            });
+        });
+
+        // Add event listeners to dots
+        dotsContainer.querySelectorAll('.carousel-dot').forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                const index = parseInt(e.target.getAttribute('data-slide-to'));
+                updateCarousel(index);
+                startAutoSlide(); // Reset timer after manual navigation
+            });
+        });
+
+        // Initial setup and start auto sliding
+        updateCarousel(0);
+        startAutoSlide();
+
+
+        // --- COOKIE BANNER LOGIC ---
+        const cookieBanner = document.getElementById('cookie-banner');
+        const acceptCookiesBtn = document.getElementById('accept-cookies');
+        const COOKIE_KEY = 'crni_stojke_cookies_accepted';
+
+        function showCookieBanner() {
+            // Preveri, ali je uporabnik že sprejel piškotke
+            if (localStorage.getItem(COOKIE_KEY) !== 'true') {
+                cookieBanner.classList.remove('hidden');
+                // Animacija: počakaj, da se skrije 'hidden', nato prikaži
+                setTimeout(() => {
+                    cookieBanner.classList.remove('translate-y-full');
+                }, 100); 
+            }
+        }
+
+        function hideCookieBanner() {
+            cookieBanner.classList.add('translate-y-full');
+            // Po animaciji skrij element
+            setTimeout(() => {
+                cookieBanner.classList.add('hidden');
+            }, 500); 
+        }
+
+        acceptCookiesBtn.addEventListener('click', () => {
+            localStorage.setItem(COOKIE_KEY, 'true');
+            hideCookieBanner();
+        });
+        
+        // Prikaži banner ob nalaganju strani
+        window.addEventListener('load', showCookieBanner);
+
+
+        // --- TOAST NOTIFICATIONS LOGIC ---
+        const notifications = [
+            { text: "Follow me on Instagram for daily insights!", target: "#socials" },
+            { text: "Check out the latest drops from NXT WRLD!", target: "#companies" },
+            { text: "Have a design project? Let's talk!", target: "#contact" },
+            { text: "Don't miss the future: Explore Vaulty AI!", target: "#companies" },
+        ];
+
+        let notificationIndex = 0;
+        const displayDuration = 5000; // 5 sekund
+        const intervalDuration = 20000; // 20 sekund
+
+        function createToast(data) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-notification p-4 rounded-xl shadow-xl cursor-pointer bg-dark-card border border-gray-800 hover-lift';
+            toast.innerHTML = `<p class="text-sm font-medium text-secondary">${data.text}</p>`;
+
+            // Dodaj klik dogodek za premik na sekcijo
+            if (data.target) {
+                toast.addEventListener('click', () => {
+                    // Preveri, ali target obstaja
+                    const targetElement = document.querySelector(data.target);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                    // Skrij toast po kliku
+                    hideToast(toast);
+                });
+            }
+
+            return toast;
+        }
+
+        function showToast(toast) {
+            toastContainer.appendChild(toast);
+            
+            // Animacija prikaza
+            setTimeout(() => {
+                toast.classList.add('show');
+            }, 50);
+
+            // Nastavi čas za izginotje
+            setTimeout(() => {
+                hideToast(toast);
+            }, displayDuration);
+        }
+
+        function hideToast(toast) {
+            toast.classList.remove('show');
+            
+            // Odstrani iz DOM-a po animaciji
+            setTimeout(() => {
+                if (toastContainer.contains(toast)) {
+                    toastContainer.removeChild(toast);
+                }
+            }, 500); 
+        }
+
+        function cycleNotifications() {
+            const currentData = notifications[notificationIndex];
+            const toast = createToast(currentData);
+            showToast(toast);
+
+            notificationIndex = (notificationIndex + 1) % notifications.length;
+        }
+
+        // Začni cikel obvestil
+        cycleNotifications(); // Prvo obvestilo takoj
+        setInterval(cycleNotifications, intervalDuration); // Nadaljevanje v intervalu 20 sekund
+
+    </script>
+</body>
+</html>
